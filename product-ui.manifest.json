@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1",
+  "productId": "ai",
+  "displayName": "IMDS AI",
+  "routeBase": "/products/ai",
+  "apiBasePath": "/api/products/ai/v1",
+  "moduleEntry": "apps/web/dist/index.js",
+  "navigation": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "path": "/products/template"
+    }
+  ],
+  "requiredEntitlements": [
+    "product:ai"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@imds/ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "validate:manifests": "node scripts/validate-manifests.mjs",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run typecheck && npm run validate:manifests && npm test",
+    "start": "node dist/apps/api/src/server.js",
+    "foundation:format": "prettier --check src/platform-foundation test/platform-foundation docs/PRODUCT_ARCHITECTURE.md .github/workflows/product-foundation.yml tsconfig.product-foundation.json package.json",
+    "foundation:typecheck": "tsc -p tsconfig.product-foundation.json --noEmit",
+    "foundation:test": "vitest run test/platform-foundation",
+    "foundation:build": "tsc -p tsconfig.product-foundation.json",
+    "foundation:validate": "npm run foundation:format && npm run foundation:typecheck && npm run foundation:test && npm run foundation:build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "prettier": "^3.9.6",
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.0",
+    "@types/pg": "^8.15.0",
+    "vitest": "^3.2.0"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  },
+  "peerDependencies": {
+    "@imds/contracts": "*",
+    "@imds/auth": "*",
+    "@imds/product-sdk": "*"
+  },
+  "peerDependenciesMeta": {
+    "@imds/contracts": {
+      "optional": true
+    },
+    "@imds/auth": {
+      "optional": true
+    },
+    "@imds/product-sdk": {
+      "optional": true
+    }
+  }
+}
