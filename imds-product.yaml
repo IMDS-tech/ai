@@ -1,0 +1,42 @@
+apiVersion: imds.kz/v1alpha1
+kind: Product
+metadata:
+  id: ai
+  name: IMDS AI
+  version: 0.1.0
+spec:
+  plane: product
+  ownership:
+    repository: IMDS-tech/ai
+  runtime:
+    api:
+      protocol: http
+      port: 8080
+      health:
+        livenessPath: /healthz
+        readinessPath: /readyz
+    web:
+      moduleManifest: product-ui.manifest.json
+  deployment:
+    strategy: rolling
+    maxUnavailable: 0
+    maxSurge: 1
+  data:
+    isolation: dedicated-database
+    migrationsPath: database/migrations
+    tenantColumn: tenant_id
+    rlsRequired: true
+    crossProductDatabaseAccess: forbidden
+  integration:
+    apiBasePath: /api/products/ai/v1
+    eventNamespace: imds.product.ai
+    crossProductSync: api
+    crossProductAsync: event-bus
+  security:
+    authentication: platform
+    authorization: backend-enforced
+    secrets: references-only
+  observability:
+    requestId: required
+    traceContext: w3c
+    structuredLogs: required
